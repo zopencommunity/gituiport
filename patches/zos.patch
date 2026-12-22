@@ -123,14 +123,6 @@ index a6aae61..652601b 100644
  gix-path = "0.11"
  log = "0.4"
  shellexpand = "3.1"
-diff --git a/gitui b/gitui
-new file mode 100755
-index 0000000..5f2cc85
-Binary files /dev/null and b/gitui differ
-diff --git a/lib/gitui_all.a b/lib/gitui_all.a
-new file mode 100644
-index 0000000..d16224c
-Binary files /dev/null and b/lib/gitui_all.a differ
 diff --git a/src/main.rs b/src/main.rs
 index 12fbb71..5d34590 100644
 --- a/src/main.rs

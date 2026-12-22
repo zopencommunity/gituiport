@@ -21,10 +21,10 @@ GITUI_VERSION="0.28.1"
 
 export ZOPEN_PROJECT_NAME="gitui"
 export ZOPEN_BUILD_LINE="STABLE"
-export ZOPEN_STABLE_URL="https://github.com/lotabout/gitui.git"
+export ZOPEN_STABLE_URL="https://github.com/gitui-org/gitui.git"
 export ZOPEN_STABLE_TAG="v${GITUI_VERSION}"
 export ZOPEN_STABLE_DEPS="coreutils zoslib"
-export ZOPEN_DEV_URL="https://github.com/lotabout/gitui.git"
+export ZOPEN_DEV_URL="https://github.com/gitui-org/gitui.git"
 export ZOPEN_DEV_DEPS="coreutils zoslib"
 export ZOPEN_CATEGORIES="development utilities"
 export ZOPEN_RUNTIME_DEPS=""
@@ -46,6 +46,19 @@ ZOPEN_LOP_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/zopen-lop-lib"
 . "${ZOPEN_LOP_LIB}"
 
 ZOPEN_LOP_SUPPORT_DIR="${ZOPEN_LOP_SUPPORT_DIR:-$(dirname "${ZOPEN_LOP_LIB}")/lop-support}"
+
+# Compile the port's C link shims natively on z/OS (the committed artifacts
+# are sources only - .o files are produced here, every build, fresh).
+zopen_compile_lop_shims() {
+  local f
+  for f in "${ZOPEN_LOP_SUPPORT_DIR}"/*.c; do
+    [ -f "${f}" ] || continue
+    "${ZOS_CLANG}" -mzos-target=zosv2r5 -march=z13 -fzos-le-char-mode=ascii \
+      -c "${f}" -o "${f%.c}.o" || return 4
+  done
+  return 0
+}
+
 
 # LoP cross-compilation host and toolchain (IBM s390x-ibm-zos rustc 1.86;
 # the matching cargo 1.86 lives under ~/.rustup — ~/.cargo/bin/cargo is 1.98
@@ -103,6 +116,8 @@ zopen_init() {
   # link the executable on z/OS
   echo "[INFO] Linking gitui binary on z/OS..."
 
+  zopen_compile_lop_shims || { printError "failed to compile link shims"; return 4; }
+
   # rust_alloc_shims.c — GOFF drops the weak __rust_alloc family
   cat > rust_alloc_shims.c <<'SHIMEOF'
 #define _XOPEN_SOURCE 600
@@ -147,7 +162,8 @@ SHIMEOF
     -Wl,-x,"${ZOPEN_LOP_SUPPORT_DIR}/libunwind.x" \
     -L"${ZOSLIB_HOME}/lib" -lzoslib \
     "${ZOPEN_LOP_SUPPORT_DIR}/zos_shims.o" \
-    "${ZOPEN_LOP_SUPPORT_DIR}/user_shims.o" || {
+    "${ZOPEN_LOP_SUPPORT_DIR}/user_shims.o" \
+    "${ZOPEN_LOP_SUPPORT_DIR}/mlock_shims.o" || {
     printError "failed to link gitui"
     return 4
   }

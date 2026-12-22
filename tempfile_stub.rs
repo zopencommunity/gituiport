@@ -281,6 +281,7 @@ impl<'a> Builder<'a> {
     }
 }
 
+#[derive(Debug)]
 pub struct TempDir { path: PathBuf }
 
 #[derive(Debug)]

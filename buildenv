@@ -197,8 +197,7 @@ SHIMEOF
   LIBGIT2_A="${LIBGIT2_A:-$(cd .. && pwd)/libgit2/libgit2.a}"
   [ -f "${LIBGIT2_A}" ] || { printError "native libgit2.a not found at ${LIBGIT2_A}"; return 4; }
   "${ZOS_CLANGXX}" -mzos-target=zosv2r5 -march=z13 -fzos-le-char-mode=ascii \
-    -o gitui objflat/*.o rust_alloc_shims.o "${LIBGIT2_A}" \
-    -Wl,-x,"${ZOPEN_LOP_SUPPORT_DIR}/libunwind.x" \
+    -o gitui objflat/*.o rust_alloc_shims.o "${LIBGIT2_A}" \ \
     -L"${ZOSLIB_HOME}/lib" -lzoslib \
     "${ZOPEN_LOP_SUPPORT_DIR}/zos_shims.o" \
     "${ZOPEN_LOP_SUPPORT_DIR}/user_shims.o" \

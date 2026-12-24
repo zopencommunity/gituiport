@@ -53,24 +53,24 @@ index fdd04e9..308ea98 100644
 +# (LIBGIT2_NO_VENDOR=1 on the LoP leg) and linked at the final z/OS link.
 +# notify (inotify) has no z/OS support -> poll-based repo watcher.
 +[patch.crates-io]
-+libc = { path = "/home/Harithamma-D/rust_overlays/libc-zos" }
-+crossterm = { path = "/home/Harithamma-D/rust_overlays/crossterm-0.28-zos" }
-+tempfile = { path = "/home/Harithamma-D/rust_overlays/tempfile-zos" }
-+memmap2 = { path = "/home/Harithamma-D/rust_overlays/memmap2-zos" }
-+getrandom = { path = "/home/Harithamma-D/rust_overlays/getrandom-zos" }
-+getrandom3 = { package = "getrandom", path = "/home/Harithamma-D/rust_overlays/getrandom3-zos" }
-+getrandom4 = { package = "getrandom", path = "/home/Harithamma-D/rust_overlays/getrandom4-zos" }
-+time = { path = "/home/Harithamma-D/rust_overlays/time-zos" }
-+time-macros = { path = "/home/Harithamma-D/rust_overlays/time-macros-zos" }
-+ratatui = { path = "/home/Harithamma-D/rust_overlays/ratatui-0.29-zos" }
-+tui-textarea = { path = "/home/Harithamma-D/rust_overlays/tui-textarea-zos" }
-+filetime = { path = "/home/Harithamma-D/rust_overlays/filetime-zos" }
-+rustix = { path = "/home/Harithamma-D/rust_overlays/rustix-zos" }
-+encoding_rs = { path = "/home/Harithamma-D/rust_overlays/encoding-rs-zos" }
-+plist = { path = "/home/Harithamma-D/rust_overlays/plist-zos" }
-+git2 = { path = "/home/Harithamma-D/rust_overlays/git2-zos" }
-+gimli = { path = "/home/Harithamma-D/rust_overlays/gimli-zos" }
-+easy-cast = { path = "/home/Harithamma-D/rust_overlays/easy-cast-zos" }
++libc = { path = "@RUST_OVERLAYS@/libc-zos" }
++crossterm = { path = "@RUST_OVERLAYS@/crossterm-0.28-zos" }
++tempfile = { path = "@RUST_OVERLAYS@/tempfile-zos" }
++memmap2 = { path = "@RUST_OVERLAYS@/memmap2-zos" }
++getrandom = { path = "@RUST_OVERLAYS@/getrandom-zos" }
++getrandom3 = { package = "getrandom", path = "@RUST_OVERLAYS@/getrandom3-zos" }
++getrandom4 = { package = "getrandom", path = "@RUST_OVERLAYS@/getrandom4-zos" }
++time = { path = "@RUST_OVERLAYS@/time-zos" }
++time-macros = { path = "@RUST_OVERLAYS@/time-macros-zos" }
++ratatui = { path = "@RUST_OVERLAYS@/ratatui-0.29-zos" }
++tui-textarea = { path = "@RUST_OVERLAYS@/tui-textarea-zos" }
++filetime = { path = "@RUST_OVERLAYS@/filetime-zos" }
++rustix = { path = "@RUST_OVERLAYS@/rustix-zos" }
++encoding_rs = { path = "@RUST_OVERLAYS@/encoding-rs-zos" }
++plist = { path = "@RUST_OVERLAYS@/plist-zos" }
++git2 = { path = "@RUST_OVERLAYS@/git2-zos" }
++gimli = { path = "@RUST_OVERLAYS@/gimli-zos" }
++easy-cast = { path = "@RUST_OVERLAYS@/easy-cast-zos" }
 diff --git a/asyncgit/Cargo.toml b/asyncgit/Cargo.toml
 index 8863ba6..99fca1b 100644
 --- a/asyncgit/Cargo.toml
